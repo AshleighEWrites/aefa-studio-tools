@@ -1,19 +1,43 @@
 # Studio Tools
 
-A small toolkit that Ashleigh Elizabeth's Grok Bot team built and runs while she paints. Four tools, each in its own folder:
+[![tests](https://github.com/AshleighEWrites/aefa-studio-tools/actions/workflows/tests.yml/badge.svg)](https://github.com/AshleighEWrites/aefa-studio-tools/actions/workflows/tests.yml)
 
-| folder | what it does |
+Four small tools for running a painter's studio. I'm Ashleigh, a painter and not a programmer. My Grok Bot team writes this code with me while I paint, and every tool has tests that run on each push.
+
+| tool | the problem it solves |
 |---|---|
-| [living-canvas](living-canvas/) | Turns a painting photo into a slow light reveal video, in 16:9 and 9:16, with an automatic quality check. |
-| [email-checker](email-checker/) | A quality check for outgoing studio email against your own style rules. |
-| [code-sender](code-sender/) | A spaced, capped Gmail send queue with a dry run mode. |
-| [funnel-tracker](funnel-tracker/) | Counts emails sent, replies and booked calls from a simple sheet. |
+| [living-canvas](living-canvas/) | A painting photo needs to become a short reveal video, in two shapes, without anyone checking frames by hand. |
+| [email-checker](email-checker/) | Every outgoing email should follow the same style rules, and a person should not have to re-read for the same mistakes. |
+| [code-sender](code-sender/) | Emails should go out at an even pace, under a daily cap, and only after a list of safety checks pass. |
+| [funnel-tracker](funnel-tracker/) | A simple sheet should turn into counts: sent, replies and booked calls. |
 
-## Layout
+## How the pieces fit
 
-Each tool keeps its code in `src/`, its tests in `tests/` and its sample files in `examples/`.
+The tools do not depend on each other. Each one takes plain files in and gives plain text or files out.
+
+```mermaid
+flowchart LR
+  photo["Painting photo"] --> LC["living-canvas"]
+  LC --> videos["16:9 and 9:16 videos"]
+  LC --> qc["Quality report"]
+
+  mail["Email as JSON"] --> EC["email-checker"]
+  rules["Style rules JSON"] --> EC
+  EC --> verdict["PASS or FAIL with reasons"]
+
+  drafts["Gmail drafts"] --> CS["code-sender"]
+  queue["Queue sheet"] --> CS
+  CS --> log["Log tab: WOULD SEND or WOULD HOLD"]
+
+  sheet["CSV sheet"] --> FT["funnel-tracker"]
+  FT --> table["Stage table"]
+
+  tests["run_tests.sh"] --> CI["GitHub Actions"]
+```
 
 ## Run all the tests
+
+You need Python 3.11 or newer, Node.js 18 or newer and ffmpeg.
 
 ```bash
 python3 -m venv .venv
@@ -22,12 +46,15 @@ pip install -r requirements.txt
 bash run_tests.sh
 ```
 
-Or, if you use make: `make test`. You need Python 3.11 or newer, Node.js 18 or newer and ffmpeg. The same tests run on every push in GitHub Actions.
+Or run `make test`. The same command runs in GitHub Actions on every push. At the time of writing that is 84 tests: 38 for living-canvas, 17 for email-checker, 9 for funnel-tracker and 20 for code-sender.
 
-## Privacy
+## How it is built
 
-This repo holds code, tests and made-up example data only. There are no real contacts, email addresses, sheets or paintings in it.
+- One job per tool, and a `src/`, `tests/` and `examples/` folder in each.
+- Anything that sends mail has a dry run mode that is on by default.
+- Tests use made-up data only. There are no real contacts, addresses or paintings in this repo.
+- Behavior that is the same every time lives in code. A person keeps the judgment calls.
 
 ## Copyright
 
-Copyright (c) 2026 Ashleigh Elizabeth. All rights reserved. Shared for viewing only.
+Copyright (c) 2026 Ashleigh Elizabeth. All rights reserved. Shared for viewing only. See [CONTRIBUTING.md](CONTRIBUTING.md).

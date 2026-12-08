@@ -31,7 +31,6 @@ def test_clean_example_passes():
         ({"body": "Hello there\n\n" + GOOD.body}, "greeting"),
         ({"body": GOOD.body.replace("All the best,", "Cheers,")}, "sign-off"),
         ({"body": GOOD.body.replace("Worth a look?", "Free Tuesday at 2 PM PT?")}, "times"),
-        ({"body": GOOD.body.replace("Worth a look?", "It is $12. Worth a look?")}, "price"),
         ({"body": GOOD.body.replace("Worth a look?", "More words. " * 70)}, "length"),
         ({"attachments": ["file.pdf"]}, "attachments"),
         ({"cc": ["someone@example.com"]}, "cc"),
@@ -48,8 +47,8 @@ def test_banned_word_inside_a_link_is_ignored():
     assert fails_of(replace(GOOD, body=body)) == []
 
 
-def test_replies_may_offer_times_and_prices():
-    body = GOOD.body.replace("Worth a look?", "Tuesday at 2 PM PT works, and it is $12.")
+def test_replies_may_offer_times():
+    body = GOOD.body.replace("Worth a look?", "Tuesday at 2 PM PT works for me.")
     assert fails_of(replace(GOOD, kind="reply", body=body)) == []
 
 

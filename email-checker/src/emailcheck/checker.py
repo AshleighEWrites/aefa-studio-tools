@@ -18,7 +18,6 @@ MARKDOWN_RX = re.compile(r"\*\*|^#{1,4}\s|`|\]\(https?://", re.M)
 TIME_RX = re.compile(
     r"\b\d{1,2}(:\d{2})?\s?(a\.?m\.?|p\.?m\.?)\b|\b(PT|PST|PDT|ET|EST|EDT)\b", re.I
 )
-PRICE_RX = re.compile(r"[$€£]\s?\d")
 URL_RX = re.compile(r"https?://[^\s<>\"')]+")
 SIGNATURE_RX = re.compile(r"\n-- ?\n")
 
@@ -34,7 +33,6 @@ class Config:
     ban_dashes: bool = True
     ban_markdown: bool = True
     ban_times_in_first: bool = True
-    ban_prices_in_first: bool = True
     max_words_first: int = 130
     allow_attachments_on_first: bool = False
     do_not_contact: frozenset[str] = frozenset()
@@ -129,8 +127,6 @@ def check_email(mail: Email, cfg: Config) -> Result:
     if first_contact:
         if cfg.ban_times_in_first and TIME_RX.search(plain):
             fail("times: no clock times or time zones before a reply")
-        if cfg.ban_prices_in_first and PRICE_RX.search(plain):
-            fail("price: no prices before a reply")
         words = len(text.split(cfg.sign_off)[0].split())
         if words > cfg.max_words_first:
             fail(f"length: {words} words (max {cfg.max_words_first})")

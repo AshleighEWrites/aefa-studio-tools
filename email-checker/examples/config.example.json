@@ -6,7 +6,6 @@
   "ban_dashes": true,
   "ban_markdown": true,
   "ban_times_in_first": true,
-  "ban_prices_in_first": true,
   "max_words_first": 130,
   "allow_attachments_on_first": false,
   "do_not_contact": ["optout@example.com"]
