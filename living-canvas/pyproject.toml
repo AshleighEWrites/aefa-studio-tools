@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "living-canvas"
+version = "1.0.0"
+description = "Build a Living Canvas video from a real painting, fully offline."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.2.4",
+    "Pillow==11.2.1",
+    "opencv-python-headless==4.11.0.86",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5"]
+
+[project.scripts]
+living-canvas = "living_canvas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["living_canvas*"]
+
+[tool.setuptools.package-data]
+living_canvas = ["fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

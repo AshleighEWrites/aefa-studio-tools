@@ -1,0 +1,8 @@
+{
+  "id": "example-1",
+  "sender": "Studio <studio@example.com>",
+  "to": ["sam@example.com"],
+  "subject": "Sam, a quick hello",
+  "kind": "first",
+  "body": "Hi Sam,\n\nI saw your new work and loved the colour in it.\n\nWorth a look?\n\nAll the best,\n\n-- \nExample Studio"
+}

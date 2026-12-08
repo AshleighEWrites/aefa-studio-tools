@@ -1,0 +1,11 @@
+contact_id,sent_date,followup_date,replied,reply_date,call_booked,variant
+example-01,2026-03-02,,y,2026-03-03,y,A
+example-02,2026-03-02,2026-03-06,n,,n,A
+example-03,2026-03-03,,y,2026-03-04,n,B
+example-04,2026-03-03,2026-03-07,n,,n,B
+example-05,2026-03-04,,y,2026-03-05,y,A
+example-06,2026-03-04,,n,,n,B
+example-07,2026-03-05,2026-03-09,y,2026-03-10,n,A
+example-08,2026-03-05,,n,,n,B
+example-09,2026-03-06,,n,,n,A
+example-10,2026-03-06,2026-03-10,y,2026-03-11,y,B
